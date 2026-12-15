@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Matthew Heaton Photography</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <!-- Navigation -->
+  <header>
+    <a class="logo" href="index.html">MH<span>.</span> <small>PHOTOGRAPHY</small></a>
+    <button id="menu-button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="index.html">Home</a><details class="portfolio-dropdown">
+        <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+        <div class="portfolio-menu">
+          <a href="portfolio.html">All Photography</a>
+          <a href="jetparks.html">JetParks</a>
+          <a href="t3-parking.html">T3 Parking</a>
+          <a href="airshows.html">Airshows</a>
+          <a href="scenery.html">Scenery</a>
+          <a href="specials.html">Specials</a>
+          <a href="zakynthos.html">Zakynthos</a>
+        </div>
+      </details><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <button id="theme-button" aria-label="Switch colour theme">☾</button>
+  </header>
+  <main>
+    <section id="contact" class="section contact"><div><p class="eyebrow">03 / SAY HELLO</p><h2>Let's talk.</h2><p>Have an idea, a question or a project in mind?</p></div><form id="contact-form"><label for="name">Your name</label><input id="name" name="name" required><label for="email">Email address</label><input id="email" name="email" type="email" required><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea><button class="button" type="submit">Send message</button><p id="form-status" role="status"></p><small>Demo form — messages are not sent.</small></form></section>
+  </main>
+  <footer><span>© <span id="year">2026</span> Matthew Heaton Photography</span><a href="#top">Back to top ↑</a></footer>
+  <!-- The lightbox is hidden until JavaScript opens it -->
+  <dialog id="lightbox"><button id="close-lightbox" aria-label="Close photograph">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+</body>
+</html>
