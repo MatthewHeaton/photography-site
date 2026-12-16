@@ -35,7 +35,7 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 #theme-button, #menu-button { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 50%; width: 44px; height: 44px; }
 #menu-button { display: none; }
 /* 3. Hero background and call to action */
-.hero { min-height: 76vh; display: flex; align-items: center; padding: 8%; color: white; background: linear-gradient(90deg, rgba(10,20,15,.8), rgba(10,20,15,.15)), url("https://ik.imagekit.io/ksnd2l8qw/Matthew's%20Photos/IMG_2547.JPG?updatedAt=1797325562388") center/cover; background-color: #34483d; }
+.hero { min-height: 120vh; display: flex; align-items: center; padding: 8%; color: white; background: linear-gradient(90deg, rgba(10,20,15,.8), rgba(10,20,15,.15)), url("https://ik.imagekit.io/ksnd2l8qw/Matthew's%20Photos/IMG_2547.JPG?updatedAt=1797325562388") center/cover; background-color: #34483d; }
 .hero h1 { font-size: clamp(4rem, 10vw, 8rem); }
 .hero p { max-width: 500px; }
 .button { display: inline-block; background: var(--accent); color: #172016; border: 0; padding: 13px 24px; font-weight: bold; margin-top: 12px; }
