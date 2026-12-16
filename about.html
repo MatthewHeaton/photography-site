@@ -1,5 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Raleway:400,300,800);
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: whitesmoke;
+  font-weight: 400;
+  font-size: 1em;
+  font-family: 'Raleway', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD CONTAINER */
+
+.container {
+  width: 450px;
+  max-width: 95%;
+  height: 270px;
+  perspective: 1000px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+/* CARD SIDES */
+
+figure {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: #2e5d5a;
+  color: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.9);
+}
+
+figure.front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+figure.back,
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+figure .caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  text-transform: uppercase;
+  padding: 2em;
+  backface-visibility: hidden;
+}
+
+/* FRONT OF CARD */
+
+.front .caption {
+  font-size: 1.25em;
+}
+
+.front .caption:before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(72,76,97,0) 0%,
+    rgba(72,76,97,0.8) 75%
+  );
+  content: '';
+  opacity: 0;
+  transform: translate3d(0,50%,0);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.front:hover .caption:before {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+
+/* NAME */
+
+.front h2 {
+  word-spacing: -0.15em;
+  font-weight: 300;
+  font-size: 1.6em;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  color: #272833;
+  transition: transform 0.35s, color 0.35s;
+  transform: translate3d(0,-50%,0);
+}
+
+.front h2 span {
+  font-weight: 800;
+}
+
+/* ANIMATED UNDERLINE */
+
+.front h2:after {
+  position: absolute;
+  bottom: -10px;
+  left: 70px;
+  right: 70px;
+  height: 2px;
+  background: #fff;
+  content: '';
+  transition: transform 0.35s;
+  transform: translate3d(-130%,0,0);
+}
+
+.front:hover h2 {
+  color: #fff;
+  transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
+}
+
+.front:hover h2:after {
+  transform: translate3d(0,0,0);
+}
+
+/* JOB DESCRIPTION */
+
+.front p {
+  letter-spacing: 1px;
+  font-size: 68.5%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2em;
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0,10px,0);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.front:hover p {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+
+/* FRONT CLICKABLE AREA */
+
+figure.front a {
+  z-index: 1000;
+  text-indent: 200%;
+  white-space: nowrap;
+  font-size: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* BACK OF CARD */
+
+.back .caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px;
+}
+
+/* ANIMATED BORDER */
+
+.back .caption:before,
+.back .caption:after {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  bottom: 30px;
+  left: 30px;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s, transform 0.45s;
+  transition-delay: 1s;
+}
+
+.back .caption:before {
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  transform: scale(0,1);
+}
+
+.back .caption:after {
+  border-right: 1px solid #fff;
+  border-left: 1px solid #fff;
+  transform: scale(1,0);
+}
+
+.card.flipped .back .caption:before,
+.card.flipped .back .caption:after {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+/* WEBSITE LINK */
+
+.website-link {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: lowercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  opacity: 0;
+  transform: translate3d(-40px,0,0);
+  transition: opacity 0.35s,
+              transform 0.35s,
+              color 0.3s;
+}
+
+.card.flipped .website-link {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  transition-delay: 0.65s, 0.65s, 0s;
+}
+
+.card.flipped .website-link:hover {
+  color: #a8e6cf;
+  transform: scale(1.05);
+  text-decoration: underline;
+  transition-delay: 0s;
+}
+
+/* MOBILE SUPPORT */
+
+@media (max-width: 450px) {
+
+  .front h2 {
+    font-size: 1.3em;
+  }
+
+  .front p {
+    font-size: 60%;
+  }
+
+  .website-link {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .front h2:after {
+    left: 40px;
+    right: 40px;
+  }
+
+}
+  </style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,5 +320,22 @@
   <footer><span>© <span id="year">2026</span> Matthew Heaton Photography</span><a href="#top">Back to top ↑</a></footer>
   <!-- The lightbox is hidden until JavaScript opens it -->
   <dialog id="lightbox"><button id="close-lightbox" aria-label="Close photograph">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+
+<script>
+
+document.querySelector('.card').addEventListener('click', function(event) {
+
+  // Allow the website link to open normally
+  if (event.target.closest('.website-link')) {
+    return;
+  }
+
+  // Flip the business card
+  event.preventDefault();
+  this.classList.toggle('flipped');
+
+});
+
+</script>
 </body>
 </html>
