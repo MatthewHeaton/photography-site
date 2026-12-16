@@ -1,304 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
-  <style>
-    @import url(https://fonts.googleapis.com/css?family=Raleway:400,300,800);
 
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: whitesmoke;
-  font-weight: 400;
-  font-size: 1em;
-  font-family: 'Raleway', Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* CARD CONTAINER */
-
-.container {
-  width: 450px;
-  max-width: 95%;
-  height: 270px;
-  perspective: 1000px;
-}
-
-.card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-}
-
-/* CARD SIDES */
-
-figure {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  background: #2e5d5a;
-  color: #fff;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  position: absolute;
-  top: 0;
-  left: 0;
-  text-align: center;
-  cursor: pointer;
-  box-shadow: 0 1px 5px rgba(0,0,0,0.9);
-}
-
-figure.front {
-  transform: rotateY(0deg);
-  z-index: 2;
-}
-
-figure.back,
-.card.flipped {
-  transform: rotateY(180deg);
-}
-
-figure .caption {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  text-transform: uppercase;
-  padding: 2em;
-  backface-visibility: hidden;
-}
-
-/* FRONT OF CARD */
-
-.front .caption {
-  font-size: 1.25em;
-}
-
-.front .caption:before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    rgba(72,76,97,0) 0%,
-    rgba(72,76,97,0.8) 75%
-  );
-  content: '';
-  opacity: 0;
-  transform: translate3d(0,50%,0);
-  transition: opacity 0.35s, transform 0.35s;
-}
-
-.front:hover .caption:before {
-  opacity: 1;
-  transform: translate3d(0,0,0);
-}
-
-/* NAME */
-
-.front h2 {
-  word-spacing: -0.15em;
-  font-weight: 300;
-  font-size: 1.6em;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  color: #272833;
-  transition: transform 0.35s, color 0.35s;
-  transform: translate3d(0,-50%,0);
-}
-
-.front h2 span {
-  font-weight: 800;
-}
-
-/* ANIMATED UNDERLINE */
-
-.front h2:after {
-  position: absolute;
-  bottom: -10px;
-  left: 70px;
-  right: 70px;
-  height: 2px;
-  background: #fff;
-  content: '';
-  transition: transform 0.35s;
-  transform: translate3d(-130%,0,0);
-}
-
-.front:hover h2 {
-  color: #fff;
-  transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
-}
-
-.front:hover h2:after {
-  transform: translate3d(0,0,0);
-}
-
-/* JOB DESCRIPTION */
-
-.front p {
-  letter-spacing: 1px;
-  font-size: 68.5%;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  padding: 2em;
-  width: 100%;
-  opacity: 0;
-  transform: translate3d(0,10px,0);
-  transition: opacity 0.35s, transform 0.35s;
-}
-
-.front:hover p {
-  opacity: 1;
-  transform: translate3d(0,0,0);
-}
-
-/* FRONT CLICKABLE AREA */
-
-figure.front a {
-  z-index: 1000;
-  text-indent: 200%;
-  white-space: nowrap;
-  font-size: 0;
-  opacity: 0;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* BACK OF CARD */
-
-.back .caption {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 45px;
-}
-
-/* ANIMATED BORDER */
-
-.back .caption:before,
-.back .caption:after {
-  position: absolute;
-  top: 30px;
-  right: 30px;
-  bottom: 30px;
-  left: 30px;
-  content: '';
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s, transform 0.45s;
-  transition-delay: 1s;
-}
-
-.back .caption:before {
-  border-top: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-  transform: scale(0,1);
-}
-
-.back .caption:after {
-  border-right: 1px solid #fff;
-  border-left: 1px solid #fff;
-  transform: scale(1,0);
-}
-
-.card.flipped .back .caption:before,
-.card.flipped .back .caption:after {
-  opacity: 0.9;
-  transform: scale(1);
-}
-
-/* WEBSITE LINK */
-
-.website-link {
-  position: relative;
-  z-index: 2;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 400;
-  text-transform: lowercase;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  opacity: 0;
-  transform: translate3d(-40px,0,0);
-  transition: opacity 0.35s,
-              transform 0.35s,
-              color 0.3s;
-}
-
-.card.flipped .website-link {
-  opacity: 1;
-  transform: translate3d(0,0,0);
-  transition-delay: 0.65s, 0.65s, 0s;
-}
-
-.card.flipped .website-link:hover {
-  color: #a8e6cf;
-  transform: scale(1.05);
-  text-decoration: underline;
-  transition-delay: 0s;
-}
-
-/* MOBILE SUPPORT */
-
-@media (max-width: 450px) {
-
-  .front h2 {
-    font-size: 1.3em;
-  }
-
-  .front p {
-    font-size: 60%;
-  }
-
-  .website-link {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .front h2:after {
-    left: 40px;
-    right: 40px;
-  }
-
-}
-  </style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>About | Matthew Heaton Photography</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Raleway:400,300,800);
+
+    /* BUSINESS CARD CONTAINER */
+
+    .business-card-container {
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 5 / 3;
+      perspective: 1000px;
+      margin: 0 auto;
+      align-self: center;
+      font-family: 'Raleway', Arial, sans-serif;
+    }
+
+    .business-card-container * {
+      box-sizing: border-box;
+    }
+
+    .business-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    /* CARD SIDES */
+
+    .business-card figure {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #2e5d5a;
+      color: #fff;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      left: 0;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.9);
+    }
+
+    .business-card .front {
+      transform: rotateY(0deg);
+      z-index: 2;
+    }
+
+    .business-card .back,
+    .business-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .business-card .caption {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      text-transform: uppercase;
+      padding: 2em;
+    }
+
+    /* FRONT OF CARD */
+
+    .business-card .front .caption {
+      font-size: 1.25em;
+    }
+
+    .business-card .front .caption::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        rgba(72,76,97,0) 0%,
+        rgba(72,76,97,0.8) 75%
+      );
+      content: '';
+      opacity: 0;
+      transform: translate3d(0,50%,0);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .business-card .front:hover .caption::before {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+    }
+
+    /* NAME */
+
+    .business-card .front h2 {
+      font-family: 'Raleway', Arial, sans-serif;
+      word-spacing: -0.15em;
+      font-weight: 300;
+      font-size: clamp(20px, 3vw, 32px);
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      color: #272833;
+      transition: transform 0.35s, color 0.35s;
+      transform: translate3d(0,-50%,0);
+    }
+
+    .business-card .front h2 span {
+      font-weight: 800;
+    }
+
+    /* ANIMATED UNDERLINE */
+
+    .business-card .front h2::after {
+      position: absolute;
+      bottom: -10px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: #fff;
+      content: '';
+      transition: transform 0.35s;
+      transform: translate3d(-130%,0,0);
+    }
+
+    .business-card .front:hover h2 {
+      color: #fff;
+      transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
+    }
+
+    .business-card .front:hover h2::after {
+      transform: translate3d(0,0,0);
+    }
+
+    /* JOB DESCRIPTION */
+
+    .business-card .front p {
+      font-family: 'Raleway', Arial, sans-serif;
+      letter-spacing: 1px;
+      font-size: 13px;
+      position: absolute;
+      bottom: 10%;
+      left: 0;
+      padding: 1em;
+      margin: 0;
+      width: 100%;
+      color: #fff;
+      opacity: 0;
+      transform: translate3d(0,10px,0);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .business-card .front:hover p {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+    }
+
+    /* BACK OF CARD */
+
+    .business-card .back .caption {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 45px;
+    }
+
+    /* ANIMATED BORDER */
+
+    .business-card .back .caption::before,
+    .business-card .back .caption::after {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      bottom: 30px;
+      left: 30px;
+      content: '';
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s, transform 0.45s;
+      transition-delay: 1s;
+    }
+
+    .business-card .back .caption::before {
+      border-top: 1px solid #fff;
+      border-bottom: 1px solid #fff;
+      transform: scale(0,1);
+    }
+
+    .business-card .back .caption::after {
+      border-right: 1px solid #fff;
+      border-left: 1px solid #fff;
+      transform: scale(1,0);
+    }
+
+    .business-card.flipped .back .caption::before,
+    .business-card.flipped .back .caption::after {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+
+    /* WEBSITE LINK */
+
+    .business-card .website-link {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 400;
+      text-transform: lowercase;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      opacity: 0;
+      transform: translate3d(-40px,0,0);
+      transition: opacity 0.35s,
+                  transform 0.35s,
+                  color 0.3s;
+    }
+
+    .business-card.flipped .website-link {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+      transition-delay: 0.65s, 0.65s, 0s;
+    }
+
+    .business-card.flipped .website-link:hover {
+      color: #a8e6cf;
+      transform: scale(1.05);
+      text-decoration: underline;
+      transition-delay: 0s;
+    }
+
+    /* MOBILE SUPPORT */
+
+    @media (max-width: 600px) {
+
+      .business-card-container {
+        margin-bottom: 30px;
+      }
+
+      .business-card .front h2 {
+        font-size: 24px;
+      }
+
+      .business-card .front p {
+        font-size: 11px;
+      }
+
+      .business-card .website-link {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .business-card .back .caption {
+        padding: 35px;
+      }
+
+      .business-card .back .caption::before,
+      .business-card .back .caption::after {
+        top: 20px;
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+      }
+
+    }
+  </style>
+
 </head>
+
 <body id="top">
-  <!-- Navigation -->
+
+  <!-- NAVIGATION -->
+
   <header>
-    <a class="logo" href="index.html">MH<span>.</span> <small>PHOTOGRAPHY</small></a>
-    <button id="menu-button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <a class="logo" href="index.html">
+      MH<span>.</span> <small>PHOTOGRAPHY</small>
+    </a>
+
+    <button id="menu-button"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+      ☰
+    </button>
+
     <nav id="navigation">
-      <a href="index.html">Home</a><details class="portfolio-dropdown">
-        <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+
+      <a href="index.html">Home</a>
+
+      <details class="portfolio-dropdown">
+
+        <summary>
+          Portfolio <span aria-hidden="true">▾</span>
+        </summary>
+
         <div class="portfolio-menu">
           <a href="portfolio.html">All Photography</a>
           <a href="jetparks.html">JetParks</a>
@@ -310,69 +322,159 @@ figure.front a {
           <a href="Boeing.html">Boeing</a>
           <a href="Airbus.html">Airbus</a>
         </div>
-      </details><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a>
+
+      </details>
+
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+
     </nav>
-    <button id="theme-button" aria-label="Switch colour theme">☾</button>
+
+    <button id="theme-button"
+            aria-label="Switch colour theme">
+      ☾
+    </button>
+
   </header>
+
+  <!-- MAIN CONTENT -->
+
   <main>
-    <section id="about" class="section about"><div class="about-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Photography camera" loading="lazy"></div><div><p class="eyebrow">02 / BEHIND THE LENS</p><h2>Hi, I'm Matthew.</h2><p>This is my space to explore photography and experiment with new ideas.</p> <p> Camera: Canon EOS 2000D + Canon EOS 400D Lens: Canon EF 100-400mm f/4.5-5.6L IS II USM + Canon 75-300mm f/4-5.6 - EF <p> Tiktok Main : MatthewH1894 + Photography account: MatthewH_Photography <p>From landscapes to city streets and portraits.</p><a class="button" href="contact.html">Get in touch</a></div></section>
-     <div class="container">
 
-  <div class="card">
+    <section id="about" class="section about">
 
-    <!-- FRONT OF BUSINESS CARD -->
+      <!-- INTERACTIVE BUSINESS CARD -->
 
-    <figure class="front">
-      <div class="caption">
+      <div class="business-card-container">
 
-        <h2>matthew <span>heaton</span></h2>
+        <div class="business-card">
 
-        <p>photographer &amp; front end developer</p>
+          <!-- FRONT -->
 
-        <a href="#">View more</a>
+          <figure class="front">
+
+            <div class="caption">
+
+              <h2>Matthew <span>Heaton</span></h2>
+
+              <p>Photographer &amp; Front End Developer</p>
+
+            </div>
+
+          </figure>
+
+          <!-- BACK -->
+
+          <figure class="back">
+
+            <div class="caption">
+
+              <a class="website-link"
+                 href="https://matthewheaton.github.io/photography-site/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                matthewheaton.github.io/photography-site/
+              </a>
+
+            </div>
+
+          </figure>
+
+        </div>
 
       </div>
-    </figure>
 
-    <!-- BACK OF BUSINESS CARD -->
+      <!-- ABOUT INFORMATION -->
 
-    <figure class="back">
-      <div class="caption">
+      <div>
 
-        <a class="website-link"
-           href="https://matthewheaton.github.io/photography-site/"
-           target="_blank"
-           rel="noopener noreferrer">
-          matthewheaton.github.io/photography-site/
+        <p class="eyebrow">02 / BEHIND THE LENS</p>
+
+        <h2>Hi, I'm Matthew.</h2>
+
+        <p>
+          This is my space to explore photography and experiment
+          with new ideas.
+        </p>
+
+        <p>
+          <strong>Camera:</strong><br>
+          Canon EOS 2000D<br>
+          Canon EOS 400D
+        </p>
+
+        <p>
+          <strong>Lenses:</strong><br>
+          Canon EF 100-400mm f/4.5-5.6L IS II USM<br>
+          Canon EF 75-300mm f/4-5.6
+        </p>
+
+        <p>
+          <strong>TikTok:</strong><br>
+          Main: MatthewH1894<br>
+          Photography: MatthewH_Photography
+        </p>
+
+        <p>
+          From landscapes to city streets and portraits.
+        </p>
+
+        <a class="button" href="contact.html">
+          Get in touch
         </a>
 
       </div>
-    </figure>
 
-  </div>
-
-</div>
+    </section>
 
   </main>
-  <footer><span>© <span id="year">2026</span> Matthew Heaton Photography</span><a href="#top">Back to top ↑</a></footer>
-  <!-- The lightbox is hidden until JavaScript opens it -->
-  <dialog id="lightbox"><button id="close-lightbox" aria-label="Close photograph">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
 
-<script>
+  <!-- FOOTER -->
 
-document.querySelector('.card').addEventListener('click', function(event) {
+  <footer>
 
-  // Allow the website link to open normally
-  if (event.target.closest('.website-link')) {
-    return;
-  }
+    <span>
+      © <span id="year">2026</span> Matthew Heaton Photography
+    </span>
 
-  // Flip the business card
-  event.preventDefault();
-  this.classList.toggle('flipped');
+    <a href="#top">Back to top ↑</a>
 
-});
+  </footer>
 
-</script>
+  <!-- LIGHTBOX -->
+
+  <dialog id="lightbox">
+
+    <button id="close-lightbox" aria-label="Close photograph">
+      ×
+    </button>
+
+    <img id="lightbox-image" alt="">
+
+    <p id="lightbox-caption"></p>
+
+  </dialog>
+
+  <!-- BUSINESS CARD JAVASCRIPT -->
+
+  <script>
+
+    document.querySelector('.business-card')
+      .addEventListener('click', function(event) {
+
+        // Allow the website link to open normally
+
+        if (event.target.closest('.website-link')) {
+          return;
+        }
+
+        // Flip the business card
+
+        this.classList.toggle('flipped');
+
+      });
+
+  </script>
+
 </body>
 </html>
