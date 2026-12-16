@@ -1,316 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Matthew Heaton Photography</title>
-
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;800&amp;display=swap">
   <script src="script.js" defer></script>
-
   <style>
-    @import url(https://fonts.googleapis.com/css?family=Raleway:400,300,800);
-
-    /* BUSINESS CARD CONTAINER */
-
     .business-card-container {
-      width: 100%;
-      max-width: 450px;
+      width: min(100%, 450px);
       aspect-ratio: 5 / 3;
+      min-height: 210px;
+      margin: auto;
       perspective: 1000px;
-      margin: 0 auto;
-      align-self: center;
-      font-family: 'Raleway', Arial, sans-serif;
+      container-type: inline-size;
     }
-
-    .business-card-container * {
-      box-sizing: border-box;
-    }
-
     .business-card {
       position: relative;
-      width: 100%;
       height: 100%;
-      transition: transform 0.6s;
+      font: 400 15px/1.4 Raleway, Arial, sans-serif;
       transform-style: preserve-3d;
+      transition: transform .6s;
     }
-
-    /* CARD SIDES */
-
-    .business-card figure {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      background: #2e5d5a;
-      color: #fff;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      overflow: hidden;
+    .business-card .face {
       position: absolute;
-      top: 0;
-      left: 0;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 1px 5px rgba(0,0,0,0.9);
-    }
-
-    .business-card .front {
-      transform: rotateY(0deg);
-      z-index: 2;
-    }
-
-    .business-card .back,
-    .business-card.flipped {
-      transform: rotateY(180deg);
-    }
-
-    .business-card .caption {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      text-transform: uppercase;
-      padding: 2em;
-    }
-
-    /* FRONT OF CARD */
-
-    .business-card .front .caption {
-      font-size: 1.25em;
-    }
-
-    .business-card .front .caption::before {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        rgba(72,76,97,0) 0%,
-        rgba(72,76,97,0.8) 75%
-      );
-      content: '';
-      opacity: 0;
-      transform: translate3d(0,50%,0);
-      transition: opacity 0.35s, transform 0.35s;
-    }
-
-    .business-card .front:hover .caption::before {
-      opacity: 1;
-      transform: translate3d(0,0,0);
-    }
-
-    /* NAME */
-
-    .business-card .front h2 {
-      font-family: 'Raleway', Arial, sans-serif;
-      word-spacing: -0.15em;
-      font-weight: 300;
-      font-size: clamp(20px, 3vw, 32px);
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      color: #272833;
-      transition: transform 0.35s, color 0.35s;
-      transform: translate3d(0,-50%,0);
-    }
-
-    .business-card .front h2 span {
-      font-weight: 800;
-    }
-
-    /* ANIMATED UNDERLINE */
-
-    .business-card .front h2::after {
-      position: absolute;
-      bottom: -10px;
-      left: 15%;
-      right: 15%;
-      height: 2px;
-      background: #fff;
-      content: '';
-      transition: transform 0.35s;
-      transform: translate3d(-130%,0,0);
-    }
-
-    .business-card .front:hover h2 {
-      color: #fff;
-      transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
-    }
-
-    .business-card .front:hover h2::after {
-      transform: translate3d(0,0,0);
-    }
-
-    /* JOB DESCRIPTION */
-
-    .business-card .front p {
-      font-family: 'Raleway', Arial, sans-serif;
-      letter-spacing: 1px;
-      font-size: 13px;
-      position: absolute;
-      bottom: 10%;
-      left: 0;
-      padding: 1em;
-      margin: 0;
-      width: 100%;
-      color: #fff;
-      opacity: 0;
-      transform: translate3d(0,10px,0);
-      transition: opacity 0.35s, transform 0.35s;
-    }
-
-    .business-card .front:hover p {
-      opacity: 1;
-      transform: translate3d(0,0,0);
-    }
-
-    /* BACK OF CARD */
-
-    .business-card .back .caption {
+      inset: 0;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 45px;
+      justify-content: center;
+      overflow: hidden;
+      color: white;
+      background: #2e5d5a;
+      backface-visibility: hidden;
+      box-shadow: 0 1px 5px #0009;
     }
-
-    /* ANIMATED BORDER */
-
-    .business-card .back .caption::before,
-    .business-card .back .caption::after {
+    .business-card.flipped, .business-card .back { transform: rotateY(180deg); }
+    .business-card .flip-button {
       position: absolute;
-      top: 30px;
-      right: 30px;
-      bottom: 30px;
-      left: 30px;
-      content: '';
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .business-card .flip-button:focus-visible { outline: 2px solid white; outline-offset: -6px; }
+    .business-card .front { text-transform: uppercase; }
+    .business-card .front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(72,76,97,.8) 75%);
       opacity: 0;
+      transform: translateY(50%);
+      transition: .35s;
+    }
+    .business-card .name {
+      position: relative;
+      font-size: clamp(19px, 7cqw, 32px);
+      font-weight: 300;
+      transition: transform .35s;
+    }
+    .business-card .name strong { font-weight: 800; }
+    .business-card .name::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -10px;
+      height: 2px;
+      background: white;
+      transform: translateX(-160%);
+      transition: transform .35s;
+    }
+    .business-card .role {
+      position: absolute;
+      bottom: 14%;
+      width: 90%;
+      text-align: center;
+      font-size: clamp(11px, 3cqw, 14px);
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: .35s;
+    }
+    .business-card .front:is(:hover,:focus-within) .name { transform: translateY(-35px); }
+    .business-card .front:is(:hover,:focus-within)::before,
+    .business-card .front:is(:hover,:focus-within) .name::after,
+    .business-card .front:is(:hover,:focus-within) .role { opacity: 1; transform: none; }
+    @media (hover: none) {
+      .business-card .front .role { opacity: 1; transform: none; }
+      .business-card .front .name { transform: translateY(-18px); }
+    }
+
+    /* The flip button covers the spare space behind the links. */
+    .business-card .back {
+      padding: 9%;
+      box-sizing: border-box;
+      gap: 3cqw;
+      font-size: clamp(12px, 3.5cqw, 15px);
+    }
+    .business-card .back::before, .business-card .back::after {
+      content: "";
+      position: absolute;
+      inset: 6cqw;
       pointer-events: none;
-      transition: opacity 0.45s, transform 0.45s;
-      transition-delay: 1s;
+      transition: transform .45s;
     }
-
-    .business-card .back .caption::before {
-      border-top: 1px solid #fff;
-      border-bottom: 1px solid #fff;
-      transform: scale(0,1);
+    .business-card .back::before { border-block: 1px solid white; transform: scaleX(0); }
+    .business-card .back::after { border-inline: 1px solid white; transform: scaleY(0); }
+    .business-card .divider { width: 70%; height: 1px; background: #ffffff88; transform: scaleX(0); transition: transform .4s; }
+    .business-card.flipped .back::before, .business-card.flipped .back::after,
+    .business-card.flipped .divider { transform: none; transition-delay: .8s; }
+    .about-socials { display: grid; gap: 8px; margin-block: 20px; }
+    .about-socials > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #about .tiktok-link { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+    #about .tiktok-link svg { flex: none; transition: .3s; }
+    #about .tiktok-link:is(:hover,:focus-visible) svg {
+      transform: scale(1.15);
+      filter: drop-shadow(-2px 0 #25f4ee) drop-shadow(2px 0 #fe2c55);
     }
-
-    .business-card .back .caption::after {
-      border-right: 1px solid #fff;
-      border-left: 1px solid #fff;
-      transform: scale(1,0);
-    }
-
-    .business-card.flipped .back .caption::before,
-    .business-card.flipped .back .caption::after {
-      opacity: 0.9;
-      transform: scale(1);
-    }
-
-    /* WEBSITE LINK */
-
-    .business-card .website-link {
+    #about .business-card .back a {
       position: relative;
       z-index: 2;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 400;
-      text-transform: lowercase;
-      text-decoration: none;
-      overflow-wrap: anywhere;
       max-width: 100%;
-      opacity: 0;
-      transform: translate3d(-40px,0,0);
-      transition: opacity 0.35s,
-                  transform 0.35s,
-                  color 0.3s;
+      color: white;
+      text-align: center;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+      transition: color .25s, transform .25s;
     }
-
-    .business-card.flipped .website-link {
-      opacity: 1;
-      transform: translate3d(0,0,0);
-      transition-delay: 0.65s, 0.65s, 0s;
-    }
-
-    .business-card.flipped .website-link:hover {
+    .business-card.flipped .back a { animation: reveal-link .35s .55s backwards; }
+    .business-card.flipped .back .website-link { animation-delay: .75s; }
+    @keyframes reveal-link { from { opacity: 0; translate: 0 -10px; } }
+    #about .tiktok-link:hover { text-decoration: underline; }
+    #about .business-card .back a:is(:hover,:focus-visible) {
       color: #a8e6cf;
-      transform: scale(1.05);
       text-decoration: underline;
-      transition-delay: 0s;
+      transform: scale(1.04);
     }
-
-    /* MOBILE SUPPORT */
-
-    @media (max-width: 600px) {
-
-      .business-card-container {
-        margin-bottom: 30px;
+    @media (prefers-reduced-motion: reduce) {
+      .business-card, .business-card *, .business-card *::before, .business-card *::after {
+        transition: none !important;
+        animation: none !important;
       }
-
-      .business-card .front h2 {
-        font-size: 24px;
-      }
-
-      .business-card .front p {
-        font-size: 11px;
-      }
-
-      .business-card .website-link {
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .business-card .back .caption {
-        padding: 35px;
-      }
-
-      .business-card .back .caption::before,
-      .business-card .back .caption::after {
-        top: 20px;
-        right: 20px;
-        bottom: 20px;
-        left: 20px;
-      }
-
     }
   </style>
-
 </head>
-
 <body id="top">
-
-  <!-- NAVIGATION -->
-
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tiktok-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2-2.75V9.4a6.33 6.33 0 1 0 5.45 6.27V8.68a8.27 8.27 0 0 0 4.84 1.55V6.8a4.85 4.85 0 0 1-1.07-.11z"/>
+    </symbol>
+  </svg>
   <header>
-
-    <a class="logo" href="index.html">
-      MH<span>.</span> <small>PHOTOGRAPHY</small>
-    </a>
-
-    <button id="menu-button"
-            aria-label="Toggle menu"
-            aria-expanded="false">
-      ☰
-    </button>
-
+    <a class="logo" href="index.html">MH<span>.</span> <small>PHOTOGRAPHY</small></a>
+    <button id="menu-button" aria-label="Toggle menu" aria-expanded="false">☰</button>
     <nav id="navigation">
-
       <a href="index.html">Home</a>
-
       <details class="portfolio-dropdown">
-
-        <summary>
-          Portfolio <span aria-hidden="true">▾</span>
-        </summary>
-
+        <summary>Portfolio <span aria-hidden="true">▾</span></summary>
         <div class="portfolio-menu">
           <a href="portfolio.html">All Photography</a>
           <a href="jetparks.html">JetParks</a>
@@ -322,159 +172,77 @@
           <a href="Boeing.html">Boeing</a>
           <a href="Airbus.html">Airbus</a>
         </div>
-
       </details>
-
       <a href="about.html" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
-
     </nav>
-
-    <button id="theme-button"
-            aria-label="Switch colour theme">
-      ☾
-    </button>
-
+    <button id="theme-button" aria-label="Switch colour theme">☾</button>
   </header>
-
-  <!-- MAIN CONTENT -->
-
   <main>
-
     <section id="about" class="section about">
-
-      <!-- INTERACTIVE BUSINESS CARD -->
-
       <div class="business-card-container">
-
         <div class="business-card">
-
-          <!-- FRONT -->
-
-          <figure class="front">
-
-            <div class="caption">
-
-              <h2>Matthew <span>Heaton</span></h2>
-
-              <p>Photographer &amp; Front End Developer</p>
-
-            </div>
-
-          </figure>
-
-          <!-- BACK -->
-
-          <figure class="back">
-
-            <div class="caption">
-
-              <a class="website-link"
-                 href="https://matthewheaton.github.io/photography-site/"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                matthewheaton.github.io/photography-site/
-              </a>
-
-            </div>
-
-          </figure>
-
+          <div class="face front">
+            <span class="name">Matthew <strong>Heaton</strong></span>
+            <span class="role">Photographer &amp; Front End Developer</span>
+            <button type="button" class="flip-button" aria-label="Show TikTok accounts and website"></button>
+          </div>
+          <div class="face back" inert>
+            <button type="button" class="flip-button" aria-label="Show front of card"></button>
+            <a class="tiktok-link" href="https://www.tiktok.com/@MatthewH1894" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" aria-hidden="true"><use href="#tiktok-icon"></use></svg>
+          @MatthewH1894</a>
+            <a class="tiktok-link" href="https://www.tiktok.com/@MatthewH_Photography" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" aria-hidden="true"><use href="#tiktok-icon"></use></svg>
+          @MatthewH_Photography</a>
+            <div class="divider"></div>
+            <a class="website-link" href="https://matthewheaton.github.io/photography-site/" target="_blank" rel="noopener noreferrer">matthewheaton.github.io/<wbr>photography-site/</a>
+          </div>
         </div>
-
       </div>
-
-      <!-- ABOUT INFORMATION -->
-
       <div>
-
         <p class="eyebrow">02 / BEHIND THE LENS</p>
-
         <h2>Hi, I'm Matthew.</h2>
-
-        <p>
-          This is my space to explore photography and experiment
-          with new ideas.
-        </p>
-
-        <p>
-          <strong>Camera:</strong><br>
-          Canon EOS 2000D<br>
-          Canon EOS 400D
-        </p>
-
-        <p>
-          <strong>Lenses:</strong><br>
-          Canon EF 100-400mm f/4.5-5.6L IS II USM<br>
-          Canon EF 75-300mm f/4-5.6
-        </p>
-
-        <p>
-          <strong>TikTok:</strong><br>
-          Main: MatthewH1894<br>
-          Photography: MatthewH_Photography
-        </p>
-
-        <p>
-          From landscapes to city streets and portraits.
-        </p>
-
-        <a class="button" href="contact.html">
-          Get in touch
-        </a>
-
+        <p>This is my space to explore photography and experiment with new ideas.</p>
+        <p><strong>Camera:</strong><br>Canon EOS 2000D<br>Canon EOS 400D</p>
+        <p><strong>Lenses:</strong><br>Canon EF 100-400mm f/4.5-5.6L IS II USM<br>Canon EF 75-300mm f/4-5.6</p>
+        <div class="about-socials">
+          <strong>TikTok:</strong>
+          <div>Main: <a class="tiktok-link" href="https://www.tiktok.com/@MatthewH1894" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" aria-hidden="true"><use href="#tiktok-icon"></use></svg>
+          @MatthewH1894</a></div>
+          <div>Photography: <a class="tiktok-link" href="https://www.tiktok.com/@MatthewH_Photography" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" aria-hidden="true"><use href="#tiktok-icon"></use></svg>
+          @MatthewH_Photography</a></div>
+        </div>
+        <p>From landscapes to city streets and portraits.</p>
+        <a class="button" href="contact.html">Get in touch</a>
       </div>
-
     </section>
-
   </main>
-
-  <!-- FOOTER -->
-
   <footer>
-
-    <span>
-      © <span id="year">2026</span> Matthew Heaton Photography
-    </span>
-
+    <span>© <span id="year">2026</span> Matthew Heaton Photography</span>
     <a href="#top">Back to top ↑</a>
-
   </footer>
-
-  <!-- LIGHTBOX -->
-
   <dialog id="lightbox">
-
-    <button id="close-lightbox" aria-label="Close photograph">
-      ×
-    </button>
-
+    <button id="close-lightbox" aria-label="Close photograph">×</button>
     <img id="lightbox-image" alt="">
-
     <p id="lightbox-caption"></p>
-
   </dialog>
-
-  <!-- BUSINESS CARD JAVASCRIPT -->
-
   <script>
-
-    document.querySelector('.business-card')
-      .addEventListener('click', function(event) {
-
-        // Allow the website link to open normally
-
-        if (event.target.closest('.website-link')) {
-          return;
-        }
-
-        // Flip the business card
-
-        this.classList.toggle('flipped');
-
+    (() => {
+      const card = document.querySelector('.business-card');
+      const front = card.querySelector('.front');
+      const back = card.querySelector('.back');
+      card.querySelectorAll('.flip-button').forEach(button => {
+        button.addEventListener('click', () => {
+          const flipped = card.classList.toggle('flipped');
+          front.inert = flipped;
+          back.inert = !flipped;
+          (flipped ? back : front).querySelector('button').focus({preventScroll: true});
+        });
       });
-
+    })();
   </script>
-
 </body>
 </html>
