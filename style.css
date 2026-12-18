@@ -48,7 +48,7 @@ figure { margin: 0; min-width: 0; }
 figure[hidden] { display: none; }
 .photo { display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: var(--surface); }
 .photo img { aspect-ratio: 4/3; transition: transform .3s; }
-.photo:hover img { transform: scale(1.05); }
+.photo:hover img { transform: scale(0.15); }
 figcaption { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; font-weight: bold; }
 figcaption small { color: var(--muted); font-weight: normal; }
 /* 5. About and contact sections */
