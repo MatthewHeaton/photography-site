@@ -237,7 +237,7 @@
       const back = card.querySelector('.back');
       card.querySelectorAll('.flip-button').forEach(button => {
         button.addEventListener('click', () => {
-          const flipped = card.classList.toggle('flipped');
+          const flipped = card.classList.toggle('flip');
           front.inert = flipped;
           back.inert = !flipped;
           (flipped ? back : front).querySelector('button').focus({preventScroll: true});
