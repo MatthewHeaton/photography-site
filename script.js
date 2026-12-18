@@ -78,7 +78,7 @@ function applyTheme(theme) {
 }
 
 // Load the previously selected theme.
-const savedTheme = localStorage.getItem('photography-theme') || 'light';
+const savedTheme = localStorage.getItem('photography-themes') || 'light';
 
 applyTheme(savedTheme);
 
